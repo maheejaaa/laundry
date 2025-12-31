@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat Admin Laundry</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:'Outfit', sans-serif;
+  background:#f1f5f9;
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+}
+
+/* HEADER */
+.header{
+  height:70px;
+  background:white;
+  display:flex;
+  align-items:center;
+  padding:0 25px;
+  box-shadow:0 6px 20px rgba(0,0,0,.06);
+}
+
+.header a{
+  text-decoration:none;
+  color:#1e40af;
+  margin-right:15px;
+  font-weight:500;
+}
+
+.header h3{
+  margin:0;
+  color:#1e3a8a;
+}
+
+/* CHAT AREA */
+.chat-area{
+  flex:1;
+  padding:20px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+}
+
+/* CHAT BUBBLE */
+.chat{
+  max-width:70%;
+  padding:12px 16px;
+  margin-bottom:12px;
+  border-radius:16px;
+  font-size:14px;
+  line-height:1.4;
+  word-wrap:break-word;
+}
+
+.chat.user{
+  background:#2563eb;
+  color:white;
+  margin-left:auto;
+  border-bottom-right-radius:6px;
+}
+
+.chat.admin{
+  background:white;
+  color:#1e293b;
+  margin-right:auto;
+  border-bottom-left-radius:6px;
+  box-shadow:0 6px 15px rgba(0,0,0,.05);
+}
+
+/* INPUT */
+.input-area{
+  display:flex;
+  gap:10px;
+  padding:15px;
+  background:white;
+  box-shadow:0 -4px 20px rgba(0,0,0,.06);
+}
+
+.input-area textarea{
+  flex:1;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #c7d2fe;
+  outline:none;
+  resize:none;
+  font-family:'Outfit', sans-serif;
+  font-size:14px;
+  min-height:45px;
+}
+
+.input-area button{
+  padding:12px 22px;
+  border:none;
+  border-radius:12px;
+  background:#2563eb;
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.input-area button:hover{
+  background:#1e40af;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <a href="index.html">← Dashboard</a>
+  <h3>💬 Chat Admin Laundry</h3>
+</div>
+
+<!-- CHAT -->
+<div class="chat-area" id="chatArea"></div>
+
+<!-- INPUT -->
+<div class="input-area">
+  <textarea id="pesan" placeholder="Tulis pesan ke admin..."></textarea>
+  <button onclick="kirimPesan()">Kirim</button>
+</div>
+
+<script>
+const chatArea = document.getElementById("chatArea");
+const pesanInput = document.getElementById("pesan");
+
+/* LOAD CHAT */
+function loadChat(){
+  const chats = JSON.parse(localStorage.getItem("chat")) || [];
+  chatArea.innerHTML = "";
+
+  chats.forEach(c => {
+    const div = document.createElement("div");
+    div.className = `chat ${c.from}`;
+    div.innerText = c.text;
+    chatArea.appendChild(div);
+  });
+
+  chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+/* SEND MESSAGE */
+function kirimPesan(){
+  if(pesanInput.value.trim() === "") return;
+
+  let chats = JSON.parse(localStorage.getItem("chat")) || [];
+
+  // user message
+  chats.push({
+    from: "user",
+    text: pesanInput.value
+  });
+
+  // auto reply admin (simulasi)
+  chats.push({
+    from: "admin",
+    text: "Halo selamat datang kak di Laundry Mahasiswa kami😊 apakah kakak sudah order atau belum? jika belum silahkan order dulu ya kak dan jika sudah silahkan tunggu orderan kakak sedang kami proses ya, jika ada hal yang bisa kami bantu mohon untuk tunggu admin kami membalas ya kak😊"
+  });
+
+  localStorage.setItem("chat", JSON.stringify(chats));
+  pesanInput.value = "";
+  loadChat();
+}
+
+/* ENTER TO SEND */
+pesanInput.addEventListener("keydown", function(e){
+  if(e.key === "Enter" && !e.shiftKey){
+    e.preventDefault();
+    kirimPesan();
+  }
+});
+
+loadChat();
+</script>
+
+</body>
+</html>
