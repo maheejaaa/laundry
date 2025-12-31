@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Laundry Mahasiswa | Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #e0f2ff, #f8fbff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 380px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        .title {
+            text-align: center;
+            color: #1e40af;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #e0f2ff;
+        }
+
+        .tabs button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 500;
+            color: #1e40af;
+        }
+
+        .tabs button.active {
+            background: #1e40af;
+            color: white;
+        }
+
+        .form {
+            display: none;
+        }
+
+        .form.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            font-size: 13px;
+            color: #334155;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5f5;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: #1e40af;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #1e40af;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #1e3a8a;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 class="title">Laundry Mahasiswa</h2>
+    <p class="subtitle">Login & Registrasi Pengguna</p>
+
+    <div class="tabs">
+        <button id="loginTab" class="active" onclick="showLogin()">Login</button>
+        <button id="registerTab" onclick="showRegister()">Register</button>
+    </div>
+
+<form class="form active" id="loginForm" onsubmit="login(event)">
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" placeholder="Masukkan username" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" placeholder="Masukkan password" required>
+        </div>
+
+        <button class="btn">Login</button>
+    </form>
+
+    <!-- REGISTER -->
+    <form class="form" id="registerForm">
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" placeholder="Username" required>
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" placeholder="Email aktif" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" placeholder="Password" required>
+        </div>
+
+        <div class="input-group">
+            <label>Alamat Rumah</label>
+            <textarea rows="2" placeholder="Alamat lengkap" required></textarea>
+        </div>
+
+        <div class="input-group">
+            <label>Nomor HP</label>
+            <input type="tel" placeholder="08xxxxxxxxxx" required>
+        </div>
+
+        <button class="btn">Register</button>
+    </form>
+
+    <p class="footer-text">© 2025 Laundry Mahasiswa</p>
+</div>
+
+<script>
+    function showLogin() {
+        document.getElementById("loginForm").classList.add("active");
+        document.getElementById("registerForm").classList.remove("active");
+        document.getElementById("loginTab").classList.add("active");
+        document.getElementById("registerTab").classList.remove("active");
+    }
+
+    function showRegister() {
+        document.getElementById("registerForm").classList.add("active");
+        document.getElementById("loginForm").classList.remove("active");
+        document.getElementById("registerTab").classList.add("active");
+        document.getElementById("loginTab").classList.remove("active");
+    }
+
+    function login(event) {
+        event.preventDefault(); // mencegah reload
+
+        // simulasi login berhasil
+        window.location.href = "index.html";
+    }
+</script>
+
+
+</body>
+</html>

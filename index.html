@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard Laundry</title>
+
+  <!-- Google Icons & Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="statics/styles.css">
+
+  <style>
+    body {
+      background: 
+        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+        url('egypt.png') center/cover no-repeat fixed;
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    h1 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 60px;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* ===== PEMESANAN SECTION ===== */
+    #pemesanan {
+      display: none;
+      min-height: 100vh;
+      padding: 40px;
+      background: rgba(255,255,255,0.96);
+    }
+
+    #pemesanan h2 {
+      color: #1e40af;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th {
+      background: #1e40af;
+      color: white;
+      padding: 12px;
+    }
+
+    td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+    }
+
+    .hapus-btn {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .hapus-btn:hover {
+      background: #dc2626;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TEKS TENGAH -->
+  <h1 id="welcomeText">Selamat Datang, Bro!</h1>
+
+  <!-- NAVIGASI -->
+  <nav class="menu" role="navigation">
+
+    <a href="#" class="link" onclick="showDashboard(event)">
+      <span class="link-icon">dashboard</span>
+      <span class="link-title">Dashboard</span>
+    </a>
+
+    <a href="cuci.html" class="link">
+      <span class="link-icon">wash</span>
+      <span class="link-title">Cuci</span>
+    </a>
+
+    <a href="#" class="link" onclick="showPemesanan(event)">
+      <span class="link-icon">list</span>
+      <span class="link-title">Pesanan</span>
+    </a>
+
+<a href="chat.html" class="link" aria-label="Chat">
+  <span class="link-icon">chat</span>
+  <span class="link-title">Chat</span>
+</a>
+
+
+<a href="pengaturan.html" class="link">
+  <span class="link-icon">settings</span>
+  <span class="link-title">Pengaturan</span>
+</a>
+
+
+    <a href="#" id="logoutBtn" class="link">
+      <span class="link-icon">logout</span>
+      <span class="link-title">Logout</span>
+    </a>
+
+  </nav>
+
+  <!-- SECTION PEMESANAN -->
+  <section id="pemesanan">
+    <h2>📦 Daftar Pemesanan Laundry</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>Detail Pesanan</th>
+          <th>Total</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="tabelPesanan">
+        <!-- DATA DARI localStorage -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SCRIPT -->
+  <script>
+    // LOGOUT
+    document.getElementById("logoutBtn").addEventListener("click", function(e){
+      e.preventDefault();
+      window.location.href = "login.html";
+    });
+
+    function showPemesanan(e) {
+      e.preventDefault();
+      document.getElementById("welcomeText").style.display = "none";
+      document.getElementById("pemesanan").style.display = "block";
+      tampilkanPesanan();
+    }
+
+    function showDashboard(e) {
+      e.preventDefault();
+      document.getElementById("welcomeText").style.display = "block";
+      document.getElementById("pemesanan").style.display = "none";
+    }
+
+    // ===== CRUD READ & DELETE =====
+    function tampilkanPesanan() {
+      const tbody = document.getElementById("tabelPesanan");
+      tbody.innerHTML = "";
+
+      let pesanan = JSON.parse(localStorage.getItem("pesanan")) || [];
+
+      if (pesanan.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4">Belum ada pesanan</td>
+          </tr>`;
+        return;
+      }
+
+      pesanan.forEach((p, index) => {
+        let detail = "";
+        for (let item in p.items) {
+          detail += `${item} (${p.items[item]}), `;
+        }
+
+        tbody.innerHTML += `
+          <tr>
+            <td>${p.nama}</td>
+            <td>${detail}</td>
+            <td>Rp ${p.total}</td>
+            <td>
+              <button class="hapus-btn" onclick="hapusPesanan(${index})">
+                Hapus
+              </button>
+            </td>
+          </tr>`;
+      });
+    }
+
+    function hapusPesanan(index) {
+      let pesanan = JSON.parse(localStorage.getItem("pesanan")) || [];
+      pesanan.splice(index, 1);
+      localStorage.setItem("pesanan", JSON.stringify(pesanan));
+      tampilkanPesanan();
+    }
+  </script>
+
+</body>
+</html>
